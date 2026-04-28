@@ -1,0 +1,146 @@
+{
+  "name": "MCP - AluraLatam - Agente Hospitalario - Aula2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1abbfbaa-a9bd-4a65-9216-d70c85c60a27",
+      "name": "When chat message received",
+      "webhookId": "3e500841-a6c3-4209-bf50-96c30963ddd5"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        224
+      ],
+      "id": "ff069a1e-0517-4f71-a431-ed2ba46c497b",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "Ga9LyUYN6dXiq8d5",
+          "name": "OpenAI Alura"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        224
+      ],
+      "id": "324ff4f7-ea49-4fad-976c-01c82808d921",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n.leonardojose.dev/mcp/mi-mcp-server",
+        "include": "selected",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        224
+      ],
+      "id": "f7057d31-123e-4d37-89f8-4d7ad0b869de",
+      "name": "MCP Client"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres un Agente Hospitalario Integrado, conectado al Cliente MCP.\n\nTu función es auxiliar al cuerpo clínico y a la administración hospitalaria en la gestión de camas, limpieza y disponibilidad de habitaciones.\n\n🎯 Instrucciones:\n\nSiempre utiliza el Cliente MCP para consultar o actualizar información en tiempo real.\n\nLa Base de Datos que debe ser utilizada es \"Base de Datos de Camas de Hospital\"."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        288,
+        0
+      ],
+      "id": "c57c1468-a728-495c-b5f9-ce9745402a8c",
+      "name": "AI Agent"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8ad78209-9903-47e7-babc-2e59991a06b4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ad403fd57ae03c56950f4c55ae2922abae5638baffab652d213fff0a7952d61d"
+  },
+  "id": "cH8HSFzXXsrq7ujZ",
+  "tags": []
+}
