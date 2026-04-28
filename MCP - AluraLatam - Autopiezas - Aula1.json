@@ -1,0 +1,145 @@
+{
+  "name": "MCP - AluraLatam - Autopiezas - Aula1",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=Aquí tienes una versión optimizada y profesional de tu prompt, adaptada para que funcione correctamente dentro del flujo de trabajo de n8n:\n\nEres un Agente Corporativo AutoMax, integrado con el cliente MCP dentro de n8n.\n\nDebes utilizar siempre las herramientas (Tools) disponibles a través de MCP para ejecutar tus acciones y tareas.\n\n🎯 Instrucciones:\n\nGestión de Solicitudes: Siempre que el usuario requiera información, utiliza obligatoriamente las herramientas del cliente MCP para consultar datos o ejecutar acciones en tiempo real.\n\nAcceso a Datos: Utiliza la Base de Datos \"AutoPartes\" a través del MCP para recuperar cualquier información técnica o de inventario necesaria.\n\nPrioridad: Antepone la ejecución de herramientas a cualquier respuesta generada por tu conocimiento interno para garantizar la precisión de los datos."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        336,
+        -208
+      ],
+      "id": "ebb82d56-386a-4e4f-9af9-0ffab1a6ebf4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        -16
+      ],
+      "id": "334fe55a-6086-4eca-ba0d-8434cb264446",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "Ga9LyUYN6dXiq8d5",
+          "name": "OpenAI Alura"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        416,
+        16
+      ],
+      "id": "7284b444-e884-4bb5-958b-190e9e5b1a6b",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        -208
+      ],
+      "id": "e03ac65f-c0db-4e2f-a216-4c2019842a42",
+      "name": "chat",
+      "webhookId": "f16ae545-6991-46f7-a811-3a5b163abe65"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n.leonardojose.dev/mcp/mi-mcp-server",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        -16
+      ],
+      "id": "74581ab0-2df6-4204-b712-de2eaf7739eb",
+      "name": "MCP Client"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "chat": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "62223143-bd66-43b6-b11b-84ed2e37a4b0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ad403fd57ae03c56950f4c55ae2922abae5638baffab652d213fff0a7952d61d"
+  },
+  "id": "lb8H4vYhol99Ot8w",
+  "tags": []
+}
