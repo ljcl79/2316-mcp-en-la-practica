@@ -1,0 +1,306 @@
+{
+  "name": "MCP Server - Aula3",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "688797ed-fa0f-463d-8c4f-4b5172b19157"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        -48
+      ],
+      "id": "2ab63d4e-2b7b-42cd-8373-5514e5df1f09",
+      "name": "MCP Server Trigger",
+      "webhookId": "688797ed-fa0f-463d-8c4f-4b5172b19157"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM",
+          "mode": "list",
+          "cachedResultName": "Alura - MCP - Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Autopartes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -208,
+        176
+      ],
+      "id": "52fcf97c-9a53-49c7-8b3c-bd497a280015",
+      "name": "Base de datos AutoPartes",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZKBhfgFf8EWYYvlS",
+          "name": "Conexión Google"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM",
+          "mode": "list",
+          "cachedResultName": "Alura - MCP - Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1666280495,
+          "mode": "list",
+          "cachedResultName": "Camas de Hospital",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM/edit#gid=1666280495"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        176
+      ],
+      "id": "1e19ed04-bb6d-4f7b-8cd2-51858d4c40b7",
+      "name": "Base de datos - Camas de hospital",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZKBhfgFf8EWYYvlS",
+          "name": "Conexión Google"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM",
+          "mode": "list",
+          "cachedResultName": "Alura - MCP - Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1666280495,
+          "mode": "list",
+          "cachedResultName": "Camas de Hospital",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IuWR4Yg0ouUbDVQDsFUnskJnFt58rUpPra2PIlcoqOM/edit#gid=1666280495"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('row_number__using_to_match_', ``, 'number') }}",
+            "Estado_Limpieza": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Estado_Limpieza', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "ID_Cama",
+              "displayName": "ID_Cama",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Habitación",
+              "displayName": "Habitación",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tipo_Habitación",
+              "displayName": "Tipo_Habitación",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Estado_Ocupación",
+              "displayName": "Estado_Ocupación",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Paciente",
+              "displayName": "Paciente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Última_Limpieza",
+              "displayName": "Última_Limpieza",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Estado_Limpieza",
+              "displayName": "Estado_Limpieza",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Días_Internado",
+              "displayName": "Días_Internado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        176
+      ],
+      "id": "f650c3a4-34d6-4965-887a-ca07757cff4a",
+      "name": "Actualización de Estado de Limpieza",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZKBhfgFf8EWYYvlS",
+          "name": "Conexión Google"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        176,
+        176
+      ],
+      "id": "d51a3b48-5f04-4a6f-9f38-78cfe07c2501",
+      "name": "Send a message in Gmail",
+      "webhookId": "35a5f8a1-e1ea-450b-a9df-117d0eb268f2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "f71EsoBNbcp9FO6N",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Base de datos AutoPartes": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Base de datos - Camas de hospital": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualización de Estado de Limpieza": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "78e61d2e-6acf-40b2-8d69-2b4f4c042c9e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ad403fd57ae03c56950f4c55ae2922abae5638baffab652d213fff0a7952d61d"
+  },
+  "id": "senUXyZOiwbtp8PH",
+  "tags": []
+}
